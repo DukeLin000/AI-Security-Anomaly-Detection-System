@@ -19,7 +19,7 @@ HEADER = "failed_attempts,distinct_ips,new_device,off_hours"
     (HEADER + ",account\n0,1,0,0,A\x00").encode(),
     (HEADER + ",label\n0,1,0,0,2").encode(),
     (HEADER + "\n100001,1,0,0").encode(),
-    (HEADER + "\n0,1,0,0\n"*100001).encode(),
+    (HEADER + "\n" + "0,1,0,0\n"*100001).encode(),
 ])
 def test_reject_bad_csv(payload):
     with pytest.raises(ValueError):
@@ -51,3 +51,14 @@ def test_normal_values_unchanged():
 def test_numeric_upper_bound():
     with pytest.raises(ValueError):
         validate(pd.DataFrame([[100001, 1, 0, 0]], columns=HEADER.split(",")))
+
+
+def test_file_byte_limit():
+    with pytest.raises(ValueError, match="10 MB"):
+        load_csv(b"x" * (10 * 1024 * 1024 + 1), False)
+
+def test_row_limit_boundary():
+    payload = (HEADER + "\n" + "0,1,0,0\n" * 100000).encode()
+    assert len(load_csv(payload, False)) == 100000
+    with pytest.raises(ValueError, match="100000 rows"):
+        load_csv(payload + b"0,1,0,0\n", False)

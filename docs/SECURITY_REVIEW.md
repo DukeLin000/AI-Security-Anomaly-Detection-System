@@ -32,3 +32,6 @@
 - https://docs.streamlit.io/develop/api-reference/configuration/config.toml
 - https://wstg.owasp.org/latest/11-Injection/20-CSV_Injection/
 - https://github.com/pypa/pip-audit
+
+## Local verification evidence
+Python 3.13.5 development container: 41 pytest cases passed (11 existing + 30 security cases), 1.98 s. Core files and existing test files were reconstructed from reviewed source and their Git blob hashes matched the remote. The corrected security test file expected blob SHA is 43ba22303cb49ccf9e6adf3b8068428b89bc46c5. Test scope: input schema, UTF-8, malformed rows, max file bytes, 100000/100001 row boundaries, numeric bounds, identifiers, formula neutralization, existing raw-log and model regression. No Streamlit installation or network access in test container; dependency vulnerability scan, browser/Excel integration, Windows runtime, network exposure and penetration testing remain unverified. No claim of complete security or zero vulnerabilities.
