@@ -35,3 +35,6 @@
 
 ## Local verification evidence
 Python 3.13.5 development container: 41 pytest cases passed (11 existing + 30 security cases), 1.98 s. Core files and existing test files were reconstructed from reviewed source and their Git blob hashes matched the remote. The corrected security test file expected blob SHA is 43ba22303cb49ccf9e6adf3b8068428b89bc46c5. Test scope: input schema, UTF-8, malformed rows, max file bytes, 100000/100001 row boundaries, numeric bounds, identifiers, formula neutralization, existing raw-log and model regression. No Streamlit installation or network access in test container; dependency vulnerability scan, browser/Excel integration, Windows runtime, network exposure and penetration testing remain unverified. No claim of complete security or zero vulnerabilities.
+
+## v0.3.0 scope change
+新增固定 loopback Log Server 和 Reporter；原 v0.2.0 的測試證據不能推論新 API 安全性。新增 token、Host 檢查、嚴格 JSON、大小限制及 socket timeout。詳細威脅邊界、啟動及驗收見 [LOG_SERVER.md](LOG_SERVER.md)。Dashboard 仍未具備身份驗證；禁止對外部署，新增整合測試待執行驗證。

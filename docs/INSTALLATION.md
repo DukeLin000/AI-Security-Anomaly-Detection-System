@@ -1,6 +1,6 @@
 # AI Security Anomaly Detection System｜環境安裝與操作指南
 
-適用版本：POC v0.2.0（含資安修補）。主要環境：Windows 10/11、PowerShell、Python 3.11 或 3.12。以下假設使用一般使用者權限，不需要系統管理員權限。IntelliJ IDEA 或 PyCharm 為選用工具；也可只使用 PowerShell。
+適用版本：POC v0.3.0（Log Server / Reporter）。主要環境：Windows 10/11、PowerShell、Python 3.11 或 3.12。以下假設使用一般使用者權限，不需要系統管理員權限。IntelliJ IDEA 或 PyCharm 為選用工具；也可只使用 PowerShell。
 
 ## 1. 安裝開發工具
 
@@ -91,6 +91,8 @@ py -3.12 -m venv .venv
 
 ## 7. 啟動網站
 
+最新版預設使用 Log Server 模式，請先依 [LOG_SERVER.md](LOG_SERVER.md) 啟動本機 Log Server，並在相同父 PowerShell 環境中啟動 Streamlit。若只使用離線 CSV 或合成資料，可直接啟動網站後切換模式。
+
 ~~~powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ~~~
@@ -108,7 +110,7 @@ Get-NetTCPConnection -LocalPort 8501 -State Listen |
 
 ## 8. 網站基本操作
 
-1. 左側選擇「原始登入 Log」或「彙整後特徵」。
+1. 左側預設為「Log Server」，透過 Reporter 取得資料；也可選擇離線「原始登入 Log」或「彙整後特徵」。
 2. 調整模擬分析視窗數；未上傳 CSV 時自動使用合成資料。
 3. 在「監控總覽」查看風險分布、規則與 AI 警示及每日趨勢。
 4. 在「事件明細」依帳號及風險分級篩選，必要時匯出 CSV。
@@ -148,7 +150,7 @@ git log -1 --oneline
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-如果本地尚未建立 feature/python-poc，且 git fetch 已成功，可用 git switch --track origin/feature/python-poc。若 git status 顯示本地修改，請先檢查並保留個人實作；若 --ff-only 失敗，先檢視分支差異，不要直接 reset --hard 或強制覆蓋。測試通過後重新執行第 7 節。
+如果本地尚未建立 feature/python-poc，且 git fetch 已成功，可用 git switch --track origin/feature/python-poc。若 git status 顯示本地修改，請先檢查並保留個人實作；若 --ff-only 失敗，先檢視分支差異，不要直接 reset --hard 或強制覆蓋。測試通過後重新執行第 7 節（Log Server 亦需重新啟動）。
 
 ## 10. 常見錯誤排除
 

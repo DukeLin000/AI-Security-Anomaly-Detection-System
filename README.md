@@ -1,7 +1,8 @@
 # AI Security Anomaly Detection System
 
-AI 資安異常登入偵測系統 — Python research-oriented POC v0.2.0.
+AI 資安異常登入偵測系統 — Python research-oriented POC v0.3.0.
 
+- [Log Server 與 Reporter 串接指南](docs/LOG_SERVER.md)
 - [環境安裝與操作指南（Windows）](docs/INSTALLATION.md)
 - [資安審查與維運](docs/SECURITY_REVIEW.md)
 - [POC 技術規格書](docs/POC.md)
@@ -20,9 +21,12 @@ python -m venv .venv
 
 On Linux/macOS replace the interpreter with .venv/bin/python.
 
+## Log Server mode (default)
+Start the authenticated local Log Server and Streamlit from the same parent PowerShell as described in [LOG_SERVER.md](docs/LOG_SERVER.md). Offline CSV remains available. Reporter reads a bounded JSON snapshot; no external server is integrated yet.
+
 ## Architecture
 
-Raw log CSV or synthetic logs → 15-minute feature engineering; alternatively account-window summaries or CSV → validation → rules and Isolation Forest → severity and evaluation → Streamlit dashboard / CSV export.
+Local Log Server → Reporter → raw login events; offline CSV/synthetic data also supported → 15-minute feature engineering; alternatively account-window summaries or CSV → validation → rules and Isolation Forest → severity and evaluation → Streamlit dashboard / CSV export.
 
 CSV required columns: failed_attempts (integer count), distinct_ips (integer >=1), new_device (0/1), off_hours (0/1). Optional account, timestamp and label (0/1 for evaluation). Each row represents an already aggregated account window; raw log mode also accepts timestamp, account, source_ip, device_id, status, and optional label. See the POC specification for details.
 
@@ -38,7 +42,7 @@ This is an AI-assisted starter POC. The applicant should independently run it, m
 
 ## Limitations
 
-No database, authentication, cloud deployment, cross-batch history or production validation. Local-only UI, 100,000 row limit. Anomaly alerts do not establish malicious activity.
+No persistent database, Dashboard authentication, cloud deployment, cross-batch history or production validation. Log Server API has a local bearer token only. Local-only UI, 100,000 row limit. Anomaly alerts do not establish malicious activity.
 
 ## Security boundary
-Use only on localhost; do not expose this unauthenticated POC. CSV uploads must match the documented schema exactly (UTF-8, max 10 MiB, 100000 rows, 256 characters per cell, no duplicate or additional columns). See the security review for dependency audit and Windows verification steps.
+Use only on localhost; do not expose this local-only POC. CSV uploads must match the documented schema exactly (UTF-8, max 10 MiB, 100000 rows, 256 characters per cell, no duplicate or additional columns). See the security review for dependency audit and Windows verification steps.
