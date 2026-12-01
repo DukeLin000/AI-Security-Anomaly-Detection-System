@@ -1,6 +1,10 @@
 # AI Security Anomaly Detection System
 
-AI 資安異常登入偵測系統 — Python research-oriented POC.
+AI 資安異常登入偵測系統 — Python research-oriented POC v0.2.0.
+
+- [POC 技術規格書](docs/POC.md)
+- [實驗紀錄與驗收](docs/EXPERIMENT.md)
+- [開發 Roadmap](docs/ROADMAP.md)
 
 ## Run locally (Python 3.11 or 3.12)
 
@@ -16,15 +20,15 @@ On Linux/macOS replace the interpreter with .venv/bin/python.
 
 ## Architecture
 
-Synthetic account-window summaries or CSV → validation → rules and Isolation Forest → severity and evaluation → Streamlit dashboard / CSV export.
+Raw log CSV or synthetic logs → 15-minute feature engineering; alternatively account-window summaries or CSV → validation → rules and Isolation Forest → severity and evaluation → Streamlit dashboard / CSV export.
 
-CSV required columns: failed_attempts (integer count), distinct_ips (integer >=1), new_device (0/1), off_hours (0/1). Optional account, timestamp and label (0/1 for evaluation). Each row represents an already aggregated account window; this version does not aggregate raw authentication logs.
+CSV required columns: failed_attempts (integer count), distinct_ips (integer >=1), new_device (0/1), off_hours (0/1). Optional account, timestamp and label (0/1 for evaluation). Each row represents an already aggregated account window; raw log mode also accepts timestamp, account, source_ip, device_id, status, and optional label. See the POC specification for details.
 
 Rules flag >=5 failures, >=3 IPs, or new device combined with off-hours. The model is trained on synthetic normal windows (seed 42); independent synthetic test windows use seed 43. The hybrid is OR fusion. High severity means both methods flag an event. The anomaly score is a signed model margin, not a probability.
 
 ## Evaluation
 
-Run experiment.py to calculate actual precision, recall, F1, false positive rate and confusion counts. No performance claims are made in advance. Synthetic labels and feature distributions are artificial and may favor the selected rules. The model's assumed 5% contamination is a design choice; it is not an observed attack prevalence. External CSV results are illustrative because the reference model is synthetic. No production monitoring or automated account blocking.
+Run experiment.py --mode raw or experiment.py --mode summary to calculate actual precision, recall, F1, false positive rate and confusion counts. No performance claims are made in advance. Synthetic labels and feature distributions are artificial and may favor the selected rules. The model's assumed 5% contamination is a design choice; it is not an observed attack prevalence. External CSV results are illustrative because the reference model is synthetic. No production monitoring or automated account blocking.
 
 ## Admissions portfolio
 
@@ -32,4 +36,4 @@ This is an AI-assisted starter POC. The applicant should independently run it, m
 
 ## Limitations
 
-No database, authentication, cloud deployment, raw log aggregation or production validation. Local-only UI, 100,000 row limit. Anomaly alerts do not establish malicious activity.
+No database, authentication, cloud deployment, cross-batch history or production validation. Local-only UI, 100,000 row limit. Anomaly alerts do not establish malicious activity.

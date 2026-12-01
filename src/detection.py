@@ -23,6 +23,7 @@ def detect(model, events):
     result["ai_alert"] = (model.predict(x) == -1).astype(int)
     result["anomaly_score"] = -model.decision_function(x)
     result["hybrid_alert"] = (result.rule_alert | result.ai_alert).astype(int)
+    result["risk_score"] = 25 * (flags.sum(axis=1) + result.ai_alert)
     result["severity"] = (result.rule_alert + result.ai_alert).map(
         {0: "Normal", 1: "Review", 2: "High"})
     result["rule_reasons"] = flags.apply(
