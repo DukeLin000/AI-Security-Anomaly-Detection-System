@@ -2,6 +2,7 @@
 
 AI 資安異常登入偵測系統 — Python research-oriented POC v0.2.0.
 
+- [資安審查與維運](docs/SECURITY_REVIEW.md)
 - [POC 技術規格書](docs/POC.md)
 - [實驗紀錄與驗收](docs/EXPERIMENT.md)
 - [開發 Roadmap](docs/ROADMAP.md)
@@ -37,3 +38,6 @@ This is an AI-assisted starter POC. The applicant should independently run it, m
 ## Limitations
 
 No database, authentication, cloud deployment, cross-batch history or production validation. Local-only UI, 100,000 row limit. Anomaly alerts do not establish malicious activity.
+
+## Security boundary
+Use only on localhost; do not expose this unauthenticated POC. CSV uploads must match the documented schema exactly (UTF-8, max 10 MiB, 100000 rows, 256 characters per cell, no duplicate or additional columns). See the security review for dependency audit and Windows verification steps.

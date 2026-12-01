@@ -29,6 +29,8 @@ def validate(df):
     x = df[FEATURES].apply(pd.to_numeric, errors="raise")
     if not np.isfinite(x.to_numpy()).all() or (x < 0).any().any():
         raise ValueError("Features must be finite and non-negative")
+    if (x[["failed_attempts", "distinct_ips"]] > 100000).any().any():
+        raise ValueError("Counts cannot exceed 100000")
     if (x % 1 != 0).any().any() or (x.distinct_ips < 1).any():
         raise ValueError("Expected integer counts and at least one IP")
     if not x[["new_device", "off_hours"]].isin([0, 1]).all().all():

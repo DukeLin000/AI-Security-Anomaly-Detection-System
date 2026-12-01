@@ -3,7 +3,8 @@ import streamlit as st
 from src.data import generate_data, FEATURES
 from src.raw_logs import generate_raw, aggregate_logs, RAW_COLUMNS
 from src.detection import train, detect, evaluate
-from src.export import safe_csv
+from src.export import safe_csv, safe_frame
+from src.csv_input import load_csv
 
 st.set_page_config(page_title="AI Security Monitor", layout="wide")
 st.title("AI Security Monitor | 登入異常偵測")
@@ -29,13 +30,13 @@ try:
     if upload is not None:
         if upload.size > 10 * 1024 * 1024:
             raise ValueError("CSV limit: 10 MB")
-        source = pd.read_csv(upload, nrows=100001)
+        source = load_csv(upload.getvalue(), raw)
     else:
         source = generate_raw(n, seed=43) if raw else generate_data(n, seed=43)
     events = aggregate_logs(source) if raw else source
     results = detect(reference_model(raw), events)
-except (ValueError, TypeError, pd.errors.ParserError) as exc:
-    st.error(str(exc))
+except (ValueError, TypeError, OverflowError, pd.errors.ParserError):
+    st.error("資料格式不符或超過限制。請下載範例並檢查欄位、時間戳及數值。")
     st.stop()
 
 a, b, c, d, e = st.columns(5)
@@ -63,7 +64,7 @@ with details:
         if query:
             view = view[view.account.astype(str).str.contains(query, case=False, regex=False)]
     view = view.sort_values(["risk_score", "anomaly_score"], ascending=False)
-    st.dataframe(view, use_container_width=True)
+    st.dataframe(safe_frame(view), use_container_width=True)
     st.download_button("匯出篩選結果", safe_csv(view), "security_events.csv", "text/csv")
 with research:
     st.subheader("偵測方法比較")
@@ -75,6 +76,6 @@ with research:
             st.dataframe(metrics, use_container_width=True)
             st.bar_chart(metrics.set_index("method")[["precision", "recall", "f1"]])
             st.download_button("匯出實驗指標", safe_csv(metrics), "metrics.csv", "text/csv")
-        except ValueError as exc:
-            st.warning(str(exc))
+        except ValueError:
+            st.warning("評估需包含正常與異常兩種有效標籤。")
     st.caption("合成資料不代表真實攻擊分布；不可據此宣稱正式環境準確率。")
