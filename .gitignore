@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.streamlit/secrets.toml
+.idea/
+
+# Never commit local security logs or secrets
+*.csv
+*.log
+*.parquet
+*.xlsx
+*.pem
+*.key
+.env.*
+!.env.example
+/data/
+/exports/
