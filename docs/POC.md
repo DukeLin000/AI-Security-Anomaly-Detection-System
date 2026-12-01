@@ -48,7 +48,7 @@ flowchart TD
 規則：失敗 >=5、來源 >=3、陌生裝置且非工作時段。Isolation Forest：100 棵樹、contamination=0.05、seed=42，僅用合成正常視窗訓練。模型分數為負 decision_function，不是機率。Hybrid = Rule OR AI。Normal = 無警示，Review = 單方警示，High = 雙方警示。排序分數 = 25 × (命中規則數 + AI 警示)，範圍 0–100；固定權重非校準風險。
 
 ## 6. 研究方法
-執行 python experiment.py --mode raw 或 --mode summary，比較 Precision、Recall、F1、FPR、TP/FP/TN/FN。訓練 seed=42、測試 seed=43；評估標籤不納入特徵。兩類資料生成器皆為合成資料，分布與規則相關，不能推論真實場域效果。尚未進行獨立真實資料驗證或門檻最佳化。不要引用未驗證數字；將本人實際執行結果填入 docs/EXPERIMENT.md。
+執行 python experiment.py --mode raw 或 --mode summary，比較 Precision、Recall、F1、FPR、TP/FP/TN/FN。訓練 seed=42、測試 seed=43；評估標籤不納入特徵。兩類資料生成器皆為合成資料，分布與規則相關，不能推論真實場域效果。尚未進行獨立真實資料驗證或門檻最佳化。不要引用未驗證數字；開發環境實測結果見 docs/EXPERIMENT.md；申請者應獨立重現。
 
 ## 7. 驗收與風險
 測試正常、無效輸入、規則邊界、時間窗邊界、未來資料洩漏、模型流程及 CSV 公式前綴。使用 python -m pytest -q。UI 需實際啟動確認。批次模式無法維護跨批次裝置歷史；固定時間窗可能漏掉跨界事件。合成模型可能對真實資料產生分布偏移。匯出僅做基本公式前綴防護，仍應以安全工具檢視。不得將公開 Repo 當企業正式環境。
