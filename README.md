@@ -2,6 +2,7 @@
 
 AI 資安異常登入偵測系統 — Python research-oriented POC v0.2.0.
 
+- [環境安裝與操作指南（Windows）](docs/INSTALLATION.md)
 - [資安審查與維運](docs/SECURITY_REVIEW.md)
 - [POC 技術規格書](docs/POC.md)
 - [實驗紀錄與驗收](docs/EXPERIMENT.md)
